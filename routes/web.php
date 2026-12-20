@@ -1,8 +1,9 @@
 <?php
 
-use App\Livewire\Store;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', Store::class)->name('store');
-
-Route::get('/up', fn () => response()->json(['status' => 'ok']));
+Route::get('/', [StoreController::class, 'show'])->name('store');
+Route::post('/cart/{slug}', [StoreController::class, 'change'])->name('store.cart');
+Route::post('/checkout', [StoreController::class, 'checkout'])->name('store.checkout');
+Route::get('/up', fn () => response('OK')->header('Content-Type', 'text/plain; charset=UTF-8'));

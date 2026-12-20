@@ -1,13 +1,8 @@
 @props(['item', 'slug'])
-<article {{ $attributes->class('card') }}>
-    <button type="button" class="cover-button" wire:click="show('detail', '{{ $slug }}')" aria-label="Xem {{ $item['title'] }}">
-        <x-cover :item="$item" />
-    </button>
-    <p class="eyebrow">{{ $item['category'] }}</p>
-    <h3><button type="button" wire:click="show('detail', '{{ $slug }}')">{{ $item['title'] }}</button></h3>
-    <p class="muted">{{ $item['author'] }}</p>
-    <div class="card-bottom">
-        <strong>{{ number_format($item['price'], 0, ',', '.') }} ₫</strong>
-        <button type="button" class="icon-button" wire:click="change('{{ $slug }}', 1)" wire:loading.attr="disabled" aria-label="Thêm {{ $item['title'] }} vào giỏ">+</button>
-    </div>
+<article>
+    <h2><a href="{{ route('store', ['view' => 'detail', 'book' => $slug]) }}">{{ $item['title'] }}</a></h2>
+    <p>{{ $item['author'] }} · {{ $item['category'] }} · {{ number_format($item['price'], 0, ',', '.') }} ₫</p>
+    <x-cart-form :slug="$slug">
+        <button name="operation" value="add" aria-label="Thêm {{ $item['title'] }} vào giỏ">Thêm vào giỏ</button>
+    </x-cart-form>
 </article>
