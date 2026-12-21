@@ -1,0 +1,99 @@
+* { box-sizing:border-box }
+:root { --accent:#a6380d; --line:#ded6c8; color:#292921; background:#fbf9f3; font:16px/1.55 "Segoe UI",sans-serif }
+body { width:min(1140px,92%); margin:auto; overflow-wrap:anywhere }
+header,nav,form,p:has(input[type=search]),article form { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+header { justify-content:space-between; padding:14px 0 }
+header p { margin:0 }
+header p a { font:bold 30px Georgia; letter-spacing:-1px }
+a { color:var(--accent); text-underline-offset:4px }
+header a,article h2 a { text-decoration:none }
+header nav { font-size:0 }
+header nav a { font-size:1rem }
+main:not([id]) p>a,main>p>a:only-child,form[method=get]>a { display:inline-flex; align-items:center; min-height:44px }
+nav a { padding:10px 0; font-weight:600 }
+a:hover,nav [aria-current] { text-decoration:underline }
+.sr,header>a:not(:focus) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+:focus-visible { outline:3px solid #005caa; outline-offset:4px }
+hr { margin:0; border:none; border-top:1px solid var(--line) }
+main { margin:22px auto 48px; min-height:65vh }
+footer { color:#625949 }
+input,select,button,textarea,.hero a,a[href*="view=checkout"] { font:inherit; padding:10px 16px; border-radius:9px; border:1px solid #81786a; min-height:46px; max-width:100%; background:white; color:inherit }
+input,select,textarea { width:100%; display:block }
+button,.hero a,a[href*="view=checkout"] { display:inline-block; background:var(--accent); color:white; border-color:transparent; font-weight:600; text-decoration:none; cursor:pointer }
+button:hover,.hero a:hover,a[href*="view=checkout"]:hover { background:#742608 }
+button:disabled { opacity:.6; cursor:default }
+button[value=remove] { background:white; color:#9a2214; border-color:currentColor }
+label { font-weight:600 }
+form { align-items:end }
+form p { margin:0; min-width:0 }
+form[method=get]>p:first-of-type { flex:1 1 290px }
+form[method=get] label { flex:auto; min-width:0 }
+form[method=get]:not(:has(select)) label { display:flex; gap:12px; align-items:center; white-space:nowrap }
+input[type=search] { min-width:0 }
+#search-help { order:1; width:100%; font-size:.92rem }
+form:has(select),article,form[autocomplete],main:not([id]),[role=alert] { background:white; padding:clamp(14px,2vw,26px); border:1px solid var(--line); border-radius:16px }
+form[autocomplete],main:not([id]) { max-width:650px; display:block }
+form[autocomplete] p { margin-bottom:16px }
+form[autocomplete] span { font-size:.9rem }
+[role=alert],[aria-invalid],main:not([id]) { border-left:5px solid var(--accent); margin-bottom:16px }
+[role=alert],[aria-invalid]+span { color:#921c09 }
+[role=status] { padding:12px; background:#e5eee4; border-radius:8px }
+h1,h2 { font-family:"Times New Roman",serif; line-height:1.18; text-wrap:balance }
+h1 { font-size:clamp(32px,4vw,52px) }
+h2 { font-size:29px }
+.hero { padding:clamp(22px,4vw,56px); margin:24px 0 32px; border-radius:20px; color:#392317; background:radial-gradient(ellipse 27% 60% at 97% 112%,#194a42 99%,transparent),radial-gradient(ellipse 24% 44% at 81% 110%,#62907b 99%,transparent),radial-gradient(circle at 84% 44%,#ed773f 10%,transparent 10.2%),#f8e6cd }
+.hero h1 { margin:0 }
+.hero p:last-child { margin-bottom:0 }
+.shelf { display:grid; gap:18px; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:18px }
+.shelf>p { grid-column:1/-1 }
+.shelf article { display:flex; flex-direction:column; padding:15px }
+.shelf h2 { font-size:23px; margin:18px 0 0 }
+.shelf h2 a { color:inherit }
+.shelf p { font-size:.94rem; color:#58574e }
+.shelf strong { display:block; font-size:1.18rem; color:var(--accent); margin-top:8px }
+.shelf form { margin-top:auto }
+.shelf button { width:100% }
+.art { display:grid; place-items:center; padding:24px 0; background:#f1eee5; border-radius:10px }
+.book { --sky:#165049; --hill:#87b290; width:145px; aspect-ratio: .7; padding:18px 12px 100px 17px; color:white; font:bold 19px/1.15 "Segoe UI",sans-serif,serif; border-radius:3px 6px 6px 3px; box-shadow:inset 5px 0 #0003,inset 7px 0 #fff3,4px 7px 9px #30221438; background:radial-gradient(ellipse 90% 38% at 100% 108%,#142f35 99%,transparent),radial-gradient(ellipse 80% 30% at 10% 96%,var(--hill) 99%,transparent),radial-gradient(circle at 66% 68%,#ffcf77 15%,transparent 15.6%),var(--sky); background-size:100% 207px; background-position:bottom; background-repeat:no-repeat }
+.book small { display:block; margin-top:10px; font:13px "Segoe UI",sans-serif }
+.hat-giong,.bep { --sky:#9d391c; --hill:#ec945b }
+.ban-do,.tram-vu-tru { --sky:#283664; --hill:#819fcf }
+.buoi-sang,.gio { --sky:#723653; --hill:#da8385 }
+.bep,.gio,.tram-vu-tru,.song-qua-pho { background-position-x:center,60px,-44px,center }
+.detail { display:grid; grid-template-columns:38% 1fr; gap:12px 5% }
+.detail h1,.detail p { margin:0 }
+.detail p:nth-of-type(3) { font-size:1.4rem; font-weight:bold; color:var(--accent) }
+.shelf article>p:last-child,.detail p:last-child { font-weight:bold; color:#88291b }
+.detail .art { grid-row:1/7; padding:70px 0 }
+.detail .book { transform:scale(1.35) }
+main>article { margin-bottom:14px }
+main>article h2 { margin-top:0 }
+@media(max-width:950px) {
+ .shelf { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .hero { padding-right:34% }
+}
+@media(max-width:650px) {
+ .hero { background-size:100% 130px; background-repeat:no-repeat; background-position:bottom; background-color:#f8e6cd; padding:22px 22px 95px }
+ .detail { grid-template-columns:1fr; row-gap:8px }
+ main>p:has(+.detail) { margin:6px 0 }
+ .detail .art { grid-row:auto; padding:10px 0 }
+ .detail .book { transform:none; width:125px; font-size:16px; padding-top:12px; padding-bottom:88px; background-size:100% 179px }
+ .detail button { width:100% }
+ main { margin-top:12px }
+ form[method=get]:not(:has(select)) p { flex-wrap:nowrap; align-items:end }
+ form[method=get]:not(:has(select)) button { width:auto; flex:none }
+ form[method=get] p,form[method=get] button { width:100% }
+ form[method=get]:not(:has(select)) label { display:block }
+ header { gap:2px; padding-bottom:4px }
+ header nav { gap:6px }
+}
+@media(max-width:510px) {
+ .shelf { grid-template-columns:1fr }
+}
+
+@media(forced-colors:active) {
+ .art { display:none }
+ .detail { grid-template-columns:1fr }
+ :focus-visible { outline-color:Highlight }
+ .hero a,a[href*="view=checkout"] { border-color:LinkText }
+}

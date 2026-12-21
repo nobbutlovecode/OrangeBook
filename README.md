@@ -1,6 +1,6 @@
 # OrangeBook · CNLTW
 
-Đồ án cửa hàng sách minh họa bằng PHP 8.4 và Laravel 12. Laravel xử lý dữ liệu, phiên và biểu mẫu ở máy chủ. Các mẫu Blade (biên dịch sang PHP) trả HTML thuần; giao diện không có CSS, JavaScript, Livewire, AJAX hay bước build frontend. Tìm kiếm và lọc dùng GET. Giỏ và tạo đơn dùng POST với CSRF rồi chuyển hướng về trang HTML.
+Đồ án cửa hàng sách minh họa bằng PHP 8.4 và Laravel 12. Laravel xử lý dữ liệu, phiên và biểu mẫu ở máy chủ. Các mẫu Blade (biên dịch sang PHP) trả HTML thuần; giao diện dùng CSS nội bộ, không có JavaScript, Livewire, AJAX hay bước build frontend. Tìm kiếm và lọc dùng GET. Giỏ và tạo đơn dùng POST với CSRF rồi chuyển hướng về trang HTML.
 
 ## Chạy thử
 
