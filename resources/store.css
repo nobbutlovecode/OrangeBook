@@ -1,99 +1,271 @@
-* { box-sizing:border-box }
-:root { --accent:#a6380d; --line:#ded6c8; color:#292921; background:#fbf9f3; font:16px/1.55 "Segoe UI",sans-serif }
-body { width:min(1140px,92%); margin:auto; overflow-wrap:anywhere }
-header,nav,form,p:has(input[type=search]),article form { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
-header { justify-content:space-between; padding:14px 0 }
-header p { margin:0 }
-header p a { font:bold 30px Georgia; letter-spacing:-1px }
-a { color:var(--accent); text-underline-offset:4px }
-header a,article h2 a { text-decoration:none }
-header nav { font-size:0 }
-header nav a { font-size:1rem }
-main:not([id]) p>a,main>p>a:only-child,form[method=get]>a { display:inline-flex; align-items:center; min-height:44px }
-nav a { padding:10px 0; font-weight:600 }
-a:hover,nav [aria-current] { text-decoration:underline }
-.sr,header>a:not(:focus) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
-:focus-visible { outline:3px solid #005caa; outline-offset:4px }
-hr { margin:0; border:none; border-top:1px solid var(--line) }
-main { margin:22px auto 48px; min-height:65vh }
-footer { color:#625949 }
-input,select,button,textarea,.hero a,a[href*="view=checkout"] { font:inherit; padding:10px 16px; border-radius:9px; border:1px solid #81786a; min-height:46px; max-width:100%; background:white; color:inherit }
-input,select,textarea { width:100%; display:block }
-button,.hero a,a[href*="view=checkout"] { display:inline-block; background:var(--accent); color:white; border-color:transparent; font-weight:600; text-decoration:none; cursor:pointer }
-button:hover,.hero a:hover,a[href*="view=checkout"]:hover { background:#742608 }
-button:disabled { opacity:.6; cursor:default }
-button[value=remove] { background:white; color:#9a2214; border-color:currentColor }
-label { font-weight:600 }
-form { align-items:end }
-form p { margin:0; min-width:0 }
-form[method=get]>p:first-of-type { flex:1 1 290px }
-form[method=get] label { flex:auto; min-width:0 }
-form[method=get]:not(:has(select)) label { display:flex; gap:12px; align-items:center; white-space:nowrap }
-input[type=search] { min-width:0 }
-#search-help { order:1; width:100%; font-size:.92rem }
-form:has(select),article,form[autocomplete],main:not([id]),[role=alert] { background:white; padding:clamp(14px,2vw,26px); border:1px solid var(--line); border-radius:16px }
-form[autocomplete],main:not([id]) { max-width:650px; display:block }
-form[autocomplete] p { margin-bottom:16px }
-form[autocomplete] span { font-size:.9rem }
-[role=alert],[aria-invalid],main:not([id]) { border-left:5px solid var(--accent); margin-bottom:16px }
-[role=alert],[aria-invalid]+span { color:#921c09 }
-[role=status] { padding:12px; background:#e5eee4; border-radius:8px }
-h1,h2 { font-family:"Times New Roman",serif; line-height:1.18; text-wrap:balance }
-h1 { font-size:clamp(32px,4vw,52px) }
-h2 { font-size:29px }
-.hero { padding:clamp(22px,4vw,56px); margin:24px 0 32px; border-radius:20px; color:#392317; background:radial-gradient(ellipse 27% 60% at 97% 112%,#194a42 99%,transparent),radial-gradient(ellipse 24% 44% at 81% 110%,#62907b 99%,transparent),radial-gradient(circle at 84% 44%,#ed773f 10%,transparent 10.2%),#f8e6cd }
-.hero h1 { margin:0 }
-.hero p:last-child { margin-bottom:0 }
-.shelf { display:grid; gap:18px; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:18px }
-.shelf>p { grid-column:1/-1 }
-.shelf article { display:flex; flex-direction:column; padding:15px }
-.shelf h2 { font-size:23px; margin:18px 0 0 }
-.shelf h2 a { color:inherit }
-.shelf p { font-size:.94rem; color:#58574e }
-.shelf strong { display:block; font-size:1.18rem; color:var(--accent); margin-top:8px }
-.shelf form { margin-top:auto }
-.shelf button { width:100% }
-.art { display:grid; place-items:center; padding:24px 0; background:#f1eee5; border-radius:10px }
-.book { --sky:#165049; --hill:#87b290; width:145px; aspect-ratio: .7; padding:18px 12px 100px 17px; color:white; font:bold 19px/1.15 "Segoe UI",sans-serif,serif; border-radius:3px 6px 6px 3px; box-shadow:inset 5px 0 #0003,inset 7px 0 #fff3,4px 7px 9px #30221438; background:radial-gradient(ellipse 90% 38% at 100% 108%,#142f35 99%,transparent),radial-gradient(ellipse 80% 30% at 10% 96%,var(--hill) 99%,transparent),radial-gradient(circle at 66% 68%,#ffcf77 15%,transparent 15.6%),var(--sky); background-size:100% 207px; background-position:bottom; background-repeat:no-repeat }
-.book small { display:block; margin-top:10px; font:13px "Segoe UI",sans-serif }
-.hat-giong,.bep { --sky:#9d391c; --hill:#ec945b }
-.ban-do,.tram-vu-tru { --sky:#283664; --hill:#819fcf }
-.buoi-sang,.gio { --sky:#723653; --hill:#da8385 }
-.bep,.gio,.tram-vu-tru,.song-qua-pho { background-position-x:center,60px,-44px,center }
-.detail { display:grid; grid-template-columns:38% 1fr; gap:12px 5% }
-.detail h1,.detail p { margin:0 }
-.detail p:nth-of-type(3) { font-size:1.4rem; font-weight:bold; color:var(--accent) }
-.shelf article>p:last-child,.detail p:last-child { font-weight:bold; color:#88291b }
-.detail .art { grid-row:1/7; padding:70px 0 }
-.detail .book { transform:scale(1.35) }
-main>article { margin-bottom:14px }
-main>article h2 { margin-top:0 }
-@media(max-width:950px) {
- .shelf { grid-template-columns:repeat(2,minmax(0,1fr)) }
- .hero { padding-right:34% }
+/* Hallmark · theme: custom · genre: editorial · shape: app screen · redesign: full · copy: verbatim · posture: committed · nav: masthead · footer: colophon · signature: illustrated printing plates on a four-book shelf */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, repeated sunsets made distinct titles interchangeable; give each its own print */
+/* Hallmark · waive 49b · secondary title links on a two-column shelf at 320px · Full book titles must wrap on the OrangeBook shelf so readers can distinguish every edition. */
+:root {
+    --paper: #fcf8ef;
+    --page: #fffdf8;
+    --ink: #202e2b;
+    --muted: #555a51;
+    --rust: #ac360d;
+    --hot: #822708;
+    --orange: #ef6229;
+    --apricot: #f7e3c6;
+    --sand: #ecd9ba;
+    --rule: #d8cbb7;
+    --stroke: #827969;
+    --focus: #005b9c;
+    --press-in: 72ms;
+    --release: 120ms;
+    --page-fade: 140ms;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+    --pine: #153f38;
+    --fern: #387367;
+    --mint: #abd7b2;
+    --mist: #e6efe5;
+    --honey: #ffcc65;
+    --marine: #1b3957;
+    --lake: #79bbc3;
+    --brick: #923015;
+    --rose: #e99d89;
+    --wine: #663449;
+    --bad: #8c2416;
+    --blush: #ffece4;
+    --shadow: #42271030;
+    --spine: #20170935;
+    --glint: #fffaf251;
+    --clear: transparent;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Arial, sans-serif;
+    --gutter: clamp(16px, 5vw, 72px);
+    --gap: 24px;
+    --radius: 6px;
 }
-@media(max-width:650px) {
- .hero { background-size:100% 130px; background-repeat:no-repeat; background-position:bottom; background-color:#f8e6cd; padding:22px 22px 95px }
- .detail { grid-template-columns:1fr; row-gap:8px }
- main>p:has(+.detail) { margin:6px 0 }
- .detail .art { grid-row:auto; padding:10px 0 }
- .detail .book { transform:none; width:125px; font-size:16px; padding-top:12px; padding-bottom:88px; background-size:100% 179px }
- .detail button { width:100% }
- main { margin-top:12px }
- form[method=get]:not(:has(select)) p { flex-wrap:nowrap; align-items:end }
- form[method=get]:not(:has(select)) button { width:auto; flex:none }
- form[method=get] p,form[method=get] button { width:100% }
- form[method=get]:not(:has(select)) label { display:block }
- header { gap:2px; padding-bottom:4px }
- header nav { gap:6px }
+* { box-sizing: border-box }
+html, body { overflow-x: clip }
+html { background: var(--paper); color: var(--ink); font: 100%/1.5 var(--sans) }
+body { position: relative; width: min(1184px, 100% - 2 * var(--gutter)); margin: auto; overflow-wrap: anywhere }
+main { margin: 24px auto 56px; min-height: 62vh }
+main:not([id]), .page-help, .page-confirmation { max-width: 680px; padding-block: 48px }
+.page-cart { max-width: 900px }
+.page-checkout { max-width: 680px }
+hr { margin: 0; border: none; border-top: 1px solid var(--rule) }
+h1,h2,p { margin: 0 }
+h1,h2 { font-family: var(--serif); line-height: 1.14; min-width: 0; overflow-wrap: break-word; text-wrap: balance }
+h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px }
+h2 { font-size: 1.75rem }
+main > p, main:not([id]) p { margin-block: 12px }
+a { color: var(--rust); text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+.sr, header > a:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+header > a:focus { min-height: 44px; position: fixed; z-index: 5; top: 8px; left: 8px; background: var(--page); padding: 12px }
+header, nav, footer p, .lookup p, article form { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap }
+header { min-height: 84px; justify-content: space-between; padding-block: 16px }
+header p a { min-height: 44px; display: flex; align-items: center; gap: 8px; font: bold 1.875rem/1.2 var(--serif); color: var(--ink); letter-spacing: -1px }
+header p a::before { content: ""; width: 36px; height: 32px; background: var(--rust); clip-path: polygon(0 10%,43% 24%,46% 88%,47% 18%,88% 0,88% 14%,54% 26%,54% 90%,58% 29%,100% 14%,100% 81%,50% 100%,0 81%) }
+header a, .shelf h2 a { text-decoration: none }
+nav a, main > p > a, main:not([id]) a, form > a, [role=alert] a, .shelf > p > a { display: inline-flex; align-items: center; min-height: 44px }
+nav a { font-size: .9375rem; font-weight: 600; color: var(--ink) }
+nav a[aria-current] { color: var(--rust); text-decoration: underline; text-decoration-thickness: 2px }
+header nav a:last-of-type { color: var(--rust); gap: 8px }
+header nav a:last-of-type::before { content: ""; width: 18px; height: 20px; background: currentColor; clip-path: polygon(0 25%,22% 25%,22% 10%,32% 0,68% 0,78% 10%,78% 25%,100% 25%,100% 100%,0 100%,0 25%,10% 35%,10% 90%,90% 90%,90% 35%,0 35%,0 25%,33% 25%,67% 25%,67% 11%,33% 11%,33% 25%) }
+footer p { justify-content: space-between; padding-block: 24px; color: var(--muted); font-size: .9375rem }
+input,select,textarea,button,.hero a,.action,a[href*="view=checkout"] {
+    border-radius: var(--radius); border: 1px solid var(--stroke); min-height: 44px;
+    padding: 8px 16px; font: inherit; color: var(--ink); background: var(--page); max-width: 100%;
 }
-@media(max-width:510px) {
- .shelf { grid-template-columns:1fr }
+input,select,textarea { display: block; width: 100%; min-width: 0; font-weight: 400 }
+input::placeholder { color: var(--muted) }
+label { font-weight: 600 }
+button,.hero a,.action,a[href*="view=checkout"] {
+    display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+    color: var(--page); background: var(--rust); border-color: var(--rust);
+    font-weight: 600; text-decoration: none; cursor: pointer;
+}
+button:disabled { background: var(--rule); color: var(--ink); border-color: var(--stroke); cursor: not-allowed }
+.lookup { margin-bottom: 20px }
+.lookup p { gap: 0; flex-wrap: nowrap }
+.lookup label { flex: 1; min-width: 0 }
+.lookup input { border-radius: var(--radius) 0 0 var(--radius); border-right: none }
+.lookup button { border-radius: 0 var(--radius) var(--radius) 0 }
+.lookup input:focus-visible { position: relative; z-index: 1 }
+@media (min-width: 1050px) {
+    header:not(:has(+ hr + .page-catalog)) { justify-content: flex-start; gap: 32px }
+    .lookup { position: absolute; right: 0; top: 20px; width: min(41%, 500px) }
+}
+.hero { position: relative; isolation: isolate; background: var(--apricot); padding: 24px 40px; overflow: hidden }
+.hero h1 { font-size: clamp(2.25rem,4.25vw,3.5rem); margin-bottom: 8px }
+.hero p { max-width: 55%; font-size: 1.0625rem }
+.hero p:last-child { margin-top: 20px }
+.landscape { position: absolute; inset: 0 0 0 auto; width: 42%; z-index: -1; overflow: hidden }
+.landscape::before { content: ""; position: absolute; top: 9%; right: 19%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: var(--orange) }
+.landscape::after, .landscape span, .landscape span::after {
+    content: ""; position: absolute; width: 100%; height: 74%; bottom: -38%; left: 0;
+    border-radius: 50% 50% 0 0; background: var(--pine); transform: rotate(10deg);
+}
+.landscape span { background: var(--fern); bottom: -19%; left: 26%; transform: rotate(-14deg) }
+.landscape span::after { left: 8%; bottom: 6%; background: repeating-radial-gradient(ellipse at 50% 100%,var(--clear) 0 7px,var(--mint) 8px 9px); transform: rotate(-6deg) }
+.section-title { display: flex; align-items: center; gap: 20px; margin: 24px 0 16px; font-size: 2rem }
+.section-title::after { content: ""; height: 1px; background: var(--rule); flex: 1 }
+.shelf { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 36px var(--gap) }
+.shelf > p { grid-column: 1/-1 }
+.shelf article { display: flex; flex-direction: column; min-width: 0 }
+.shelf h2 { font-size: 1.375rem; margin: 16px 0 4px; text-wrap: pretty }
+.shelf h2 a {
+    display: flex; align-items: center; min-height: 44px; color: var(--ink);
+    margin-block: -8px -4px; padding-block: 8px 4px;
+}
+.shelf p { color: var(--muted); font-size: .9375rem }
+.category,.qty { display: inline-block; border-inline-start: 1px solid var(--stroke); margin-left: 4px; padding-left: 8px; line-height: 1.15 }
+.shelf .price { margin-top: auto; padding-block: 12px; font-size: 1.125rem; color: var(--rust) }
+.shelf button { width: 100%; background: var(--clear); color: var(--rust) }
+.shelf article > p:last-child,.detail p:last-child { color: var(--bad); font-weight: bold }
+.art { display: grid; place-items: center; padding: 16px 0; background: var(--sand) }
+.book {
+    --sky: var(--pine); --print: var(--mint); --light: var(--honey);
+    position: relative; width: 140px; min-height: 196px; padding: 16px 12px 92px 16px;
+    color: var(--page); font: bold 1.125rem/1.1 var(--serif);
+    background: linear-gradient(90deg,var(--spine),var(--clear) 5px,var(--glint) 6px,var(--clear) 8px),var(--sky);
+    box-shadow: 1px 2px var(--page), 2px 3px var(--stroke), 6px 8px 12px var(--shadow);
+}
+.book small { display: block; margin-top: 8px; font: .8125rem/1.25 var(--sans) }
+.book::after { content: ""; position: absolute; inset: auto 0 0 8px; height: 88px;
+    background: radial-gradient(ellipse 72% 60% at 0 100%,var(--fern) 99%,var(--clear)), radial-gradient(ellipse 70% 74% at 94% 102%,var(--print) 99%,var(--clear)), radial-gradient(circle at 60% 44%,var(--light) 22%,var(--clear) 23%) }
+.art:has(.hat-giong,.bep) { background: var(--mist) }
+.art:has(.ban-do,.tram-vu-tru) { background: var(--apricot) }
+.art:has(.buoi-sang,.gio) { background: var(--blush) }
+.hat-giong,.bep { --sky: var(--brick); --print: var(--rose) }
+.ban-do,.tram-vu-tru { --sky: var(--marine); --print: var(--lake) }
+.buoi-sang,.gio { --sky: var(--wine); --print: var(--rose) }
+.hat-giong::after { background: radial-gradient(ellipse 28% 38% at 32% 70%,var(--light) 98%,var(--clear)),radial-gradient(ellipse 28% 38% at 70% 40%,var(--print) 98%,var(--clear)); transform: scale(.8) rotate(-12deg) }
+.ban-do::after,.tram-vu-tru::after { background: radial-gradient(circle at 68% 32%,var(--light) 8%,var(--clear) 9%),repeating-radial-gradient(circle at 40% 80%,var(--clear) 0 8px,var(--print) 9px 10px) }
+.buoi-sang::after,.bep::after { background: linear-gradient(var(--clear) 65%,var(--print) 65% 68%,var(--sky) 68% 74%,var(--print) 74% 78%,var(--sky) 78% 84%,var(--print) 84%),radial-gradient(circle at 50% 72%,var(--light) 44%,var(--clear) 45%) }
+.song-qua-pho::after,.gio::after { background: repeating-radial-gradient(ellipse at 0 140%,var(--clear) 0 7px,var(--print) 8px 10px) }
+.page-catalog > form { display: grid; grid-template-columns: minmax(0,2fr) 1fr 1fr auto auto; align-items: end; gap: 8px 16px }
+.page-catalog > form label { display: grid; gap: 4px }
+#search-help { grid-column: 1/-1; grid-row: 2; font-size: .9375rem; color: var(--muted) }
+[role=status] { padding: 12px 16px; background: var(--mist); color: var(--pine) }
+.page-catalog [role=status] { margin-block: 20px; padding: 12px 0; border-block: 1px solid var(--rule); background: none; font-weight: 600 }
+main nav { margin-bottom: 16px }
+.detail { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); column-gap: 6%; row-gap: 16px; align-items: center }
+.detail .art { grid-row: 1/7; align-self: stretch; padding-block: 120px }
+.detail .book { transform: scale(1.65) }
+.detail h1 { margin: 0; align-self: end }
+.detail p { max-width: 54ch }
+.detail p:nth-of-type(3),.total { color: var(--rust); font-weight: 700; font-size: 1.375rem }
+.detail button { padding-inline: 32px }
+.page-cart article { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 16px; padding-block: 24px; border-block: 1px solid var(--rule) }
+.page-cart article + article { border-top: 0 }
+.page-cart article form { grid-column: 2; grid-row: 1/3; gap: 8px; max-width: 340px }
+.page-cart article h2 { font-size: 1.5rem }
+button[value=remove],button[value=subtract] { background: var(--page); color: var(--rust) }
+.page-cart .total { margin-top: 24px }
+form[autocomplete] { border-block: 1px solid var(--rule); padding-block: 20px; display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+form[autocomplete] > :nth-child(n+5) { grid-column: 1/-1 }
+form[autocomplete] span { font-size: .9375rem; color: var(--muted) }
+form[autocomplete] label { display: block; margin-bottom: 4px }
+textarea { min-height: 96px; resize: vertical }
+[role=alert] { padding: 16px 20px; margin-block: 20px; background: var(--blush); border: 1px solid var(--bad); color: var(--bad) }
+[role=alert] h2 { margin-bottom: 8px; font-size: 1.375rem }
+[role=alert] ul { padding-left: 20px; margin-bottom: 0 }
+[aria-invalid=true] { border: 2px solid var(--bad) }
+[aria-invalid=true] + span strong { color: var(--bad) }
+@media (max-width: 1049px) {
+    :root { --gap: 16px }
+    .shelf { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .hero { padding: 24px }
+    .hero h1 { width: 62% }
+    .page-catalog > form { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .page-catalog > form > p:first-of-type { grid-column: 1/-1 }
+    .detail .book { transform: scale(1.25) }
+}
+@media (max-width: 760px) {
+    header { flex-direction: column; gap: 4px; padding: 12px 0 4px }
+    header nav { width: 100%; max-width: 400px; justify-content: space-between; gap: 4px }
+    main { margin-block: 16px 32px }
+    .lookup input, select { padding-inline: 8px }
+    .lookup button { padding-inline: 12px }
+    .lookup input::placeholder { font-size: .875rem }
+    .hero { padding: 20px }
+    .hero h1, .hero p { width: auto; max-width: none }
+    .hero p { font-size: 1rem }
+    .hero h1 { font-size: 2rem }
+    .hero p:last-child { margin-top: 16px }
+    .landscape { top: auto; height: 64px; width: 36% }
+    .landscape::before { width: 40px }
+    .section-title { font-size: 1.625rem; margin: 20px 0 16px }
+    .detail { grid-template-columns: minmax(0,1fr); gap: 12px }
+    .detail .art { grid-row: auto; padding-block: 16px }
+    .detail .book { transform: none }
+    .detail button { width: 100% }
+    .page-cart article { display: flex; align-items: start; flex-direction: column }
+    .page-cart article form { margin-top: 8px; max-width: 100% }
+    form[autocomplete] { grid-template-columns: minmax(0,1fr) }
+    .page-catalog > form { column-gap: 8px }
+    .page-catalog > form > a { justify-content: center }
+}
+@media (max-width: 540px) {
+    .shelf { gap: 24px 12px }
+    .shelf h2 { font-size: 1.125rem; margin-top: 12px }
+    .shelf .category { display: block; border: 0; margin: 4px 0; padding: 0 }
+    .shelf .art { padding: 12px 0 }
+    .shelf .book { width: 108px; min-height: 156px; padding: 12px 8px 68px 12px; font-size: .9375rem }
+    .shelf .book::after { height: 64px }
+    .shelf .book small { font-size: .75rem }
+    .shelf button { padding-inline: 4px; font-size: .9375rem }
+    .shelf .price { padding-block: 8px }
+    .lookup input::placeholder { font-size: .8125rem }
+    .page-catalog select { font-size: .9375rem }
+}
+/* Touch screens must not retain a hover fill after tapping. */
+@media (hover: hover) and (pointer: fine) {
+    a:hover { color: var(--hot); text-decoration-thickness: 2px }
+    header a:hover, .shelf h2 a:hover { color: var(--rust); text-decoration: underline }
+    :is(button:enabled, .action, .hero a, a[href*="view=checkout"]):hover {
+        color: var(--page); background: var(--hot); border-color: var(--hot);
+    }
+    .shelf button:enabled:hover { background: var(--rust); color: var(--page) }
+}
+header a:focus-visible, .shelf h2 a:focus-visible { text-decoration: underline }
+main a:active, header a:active { text-decoration-thickness: 2px }
+:is(button:enabled, .action, .hero a, a[href*="view=checkout"]):active,
+.shelf button:enabled:active {
+    background: var(--ink); color: var(--page); border-color: var(--ink);
 }
 
-@media(forced-colors:active) {
- .art { display:none }
- .detail { grid-template-columns:1fr }
- :focus-visible { outline-color:Highlight }
- .hero a,a[href*="view=checkout"] { border-color:LinkText }
+@media (prefers-reduced-motion: no-preference) {
+    :is(button:enabled, nav a, header p a, .hero a, .action, .shelf h2 a, a[href*="view=checkout"]) {
+        transition: transform var(--release) var(--ease-out);
+    }
+    :is(button:enabled, nav a, header p a, .hero a, .action, .shelf h2 a, a[href*="view=checkout"]):active {
+        transform: translateY(1px);
+        transition-duration: var(--press-in);
+    }
+
+    /* Keep controls live. Only the non-interactive chapter title is captured. */
+    @view-transition { navigation: auto }
+    :root { view-transition-name: none }
+    main h1 { view-transition-name: heading }
+    ::view-transition { pointer-events: none }
+    ::view-transition-group(heading) { animation: none }
+    ::view-transition-old(heading) { animation: none; opacity: 0 }
+    ::view-transition-new(heading) {
+        animation: page-in var(--page-fade) var(--ease-out) both;
+    }
+    :root:active-view-transition main {
+        animation: content-in var(--page-fade) var(--ease-out) both;
+    }
+    @keyframes page-in {
+        from { transform: translateY(4px); opacity: .55 }
+        to { transform: none; opacity: 1 }
+    }
+    @keyframes content-in { from { opacity: .88 } to { opacity: 1 } }
+}
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none }
+    ::view-transition-group(heading), ::view-transition-old(heading), ::view-transition-new(heading) { animation: none }
+}
+@media (forced-colors: active) {
+    .art,.landscape,header p a::before,header nav a:last-of-type::before { display: none }
+    .detail { grid-template-columns: minmax(0,1fr) }
+    :focus-visible { outline-color: Highlight }
 }

@@ -12,20 +12,20 @@
         <a href="#main">Đến nội dung chính</a>
         <p><a href="{{ route('store') }}" @if ($view === 'home') aria-current="page" @endif>OrangeBook</a>@if ($view === 'home') <span class="sr">(trang hiện tại)</span> @endif</p>
         <nav aria-label="Điều hướng chính">
-            <a href="{{ route('store', ['view' => 'catalog']) }}" @if ($view === 'catalog') aria-current="page" @endif>Danh mục</a>@if ($view === 'catalog') (trang hiện tại) @endif ·
-            <a href="{{ route('store', ['view' => 'help']) }}" @if ($view === 'help') aria-current="page" @endif>Trợ giúp</a>@if ($view === 'help') (trang hiện tại) @endif ·
-            <a href="{{ route('store', ['view' => 'cart']) }}" @if ($view === 'cart') aria-current="page" @endif>Giỏ sách ({{ $cartCount }})</a>@if ($view === 'cart') (trang hiện tại) @endif
+            <a href="{{ route('store', ['view' => 'catalog']) }}" @if ($view === 'catalog') aria-current="page" @endif>Danh mục</a>@if ($view === 'catalog') <span class="sr">(trang hiện tại)</span> @endif
+            <a href="{{ route('store', ['view' => 'help']) }}" @if ($view === 'help') aria-current="page" @endif>Trợ giúp</a>@if ($view === 'help') <span class="sr">(trang hiện tại)</span> @endif
+            <a href="{{ route('store', ['view' => 'cart']) }}" @if ($view === 'cart') aria-current="page" @endif>Giỏ sách ({{ $cartCount }})</a>@if ($view === 'cart') <span class="sr">(trang hiện tại)</span> @endif
         </nav>
     </header>
     <hr>
-    <main id="main" tabindex="-1">
+    <main class="page-{{ $view }}" id="main" tabindex="-1">
         @if (session('notice'))
             <p role="status">{{ session('notice') }}</p>
         @endif
         @if ($view !== 'catalog')
-            <form method="get" action="{{ route('store') }}">
+            <form class="lookup" method="get" action="{{ route('store') }}">
                 <input type="hidden" name="view" value="catalog">
-                <p><label>Tìm sách <input type="search" name="q" maxlength="150"></label>
+                <p><label><span class="sr">Tìm sách</span> <input placeholder="Tên sách hoặc tác giả" type="search" name="q" maxlength="150"></label>
                 <button type="submit">Tìm sách</button></p>
             </form>
         @endif
@@ -33,11 +33,12 @@
         @switch($view)
             @case('home')
                 <div class="hero">
+                    <div class="landscape" aria-hidden="true"><span></span></div>
                 <h1>Dành một trang cho mình</h1>
                 <p>Chọn một cuốn cho ngày rảnh, một câu chuyện cho cuối tuần.</p>
                 <p><a href="{{ route('store', ['view' => 'catalog']) }}">Khám phá tủ sách</a></p>
                 </div>
-                <h2>Sách gợi ý</h2>
+                <h2 class="section-title">Sách gợi ý</h2>
                 <section class="shelf" aria-label="Sách gợi ý">
                     @foreach ($featured as $slug => $item)
                         <x-card :item="$item" :slug="$slug" />
@@ -73,8 +74,8 @@
                     {{ $resultCount }} kết quả
                     @if ($q !== '') cho “@foreach (mb_str_split($q, 16) as $part){{ $part }}{!! $loop->last ? '' : '<wbr>' !!}@endforeach” @endif
                     @if ($category !== '') trong thể loại {{ $category }} @endif
-                    @if ($sort === 'price_up') · Giá tăng dần
-                    @elseif ($sort === 'price_down') · Giá giảm dần
+                    @if ($sort === 'price_up') — Giá tăng dần
+                    @elseif ($sort === 'price_down') — Giá giảm dần
                     @endif
                 </p>
                 @if ($pageAdjusted)
@@ -108,7 +109,7 @@
                 <article class="detail">
                     <x-cover :slug="$book" :item="$selected" />
                     <h1>{{ $selected['title'] }}</h1>
-                    <p>Tác giả: {{ $selected['author'] }} · {{ $selected['category'] }}</p>
+                    <p>Tác giả: {{ $selected['author'] }} <span class="category">{{ $selected['category'] }}</span></p>
                     <p>{{ $selected['description'] }}</p>
                     <p>{{ number_format($selected['price'], 0, ',', '.') }} ₫</p>
                     @if ($selected['stock'] > 0)
@@ -137,7 +138,7 @@
                 @forelse ($lines as $slug => $line)
                     <article>
                         <h2>{{ $line['title'] }}</h2>
-                        <p>{{ number_format($line['price'], 0, ',', '.') }} ₫ / cuốn · Số lượng: {{ $line['qty'] }}</p>
+                        <p>{{ number_format($line['price'], 0, ',', '.') }} ₫ / cuốn <span class="qty">Số lượng: {{ $line['qty'] }}</span></p>
                         <x-cart-form :slug="$slug">
                             <input type="hidden" name="cart_version" value="{{ $cartVersion }}">
                             @if ($line['qty'] > 1)
@@ -155,10 +156,10 @@
                     @if ($receipt)
                         <p>Nếu bạn vừa gửi đơn, hãy <a href="{{ route('store', ['view' => 'confirmation']) }}">xem đơn gần nhất</a> trước khi đặt lại.</p>
                     @endif
-                    <p><a href="{{ route('store', ['view' => 'catalog']) }}">Chọn sách</a></p>
+                    <p><a class="action" href="{{ route('store', ['view' => 'catalog']) }}">Chọn sách</a></p>
                 @endforelse
                 @if ($lines)
-                    <p>Tạm tính: {{ number_format($total, 0, ',', '.') }} ₫</p>
+                    <p class="total">Tạm tính: {{ number_format($total, 0, ',', '.') }} ₫</p>
                     <p><a href="{{ route('store', ['view' => 'checkout']) }}">Tiếp tục đặt hàng</a></p>
                     <p><a href="{{ route('store', ['view' => 'catalog']) }}">Tiếp tục chọn sách</a></p>
                 @endif
@@ -206,12 +207,12 @@
                             <span id="address-help">@error('address')<strong>{{ $message }}</strong>@else 8–240 ký tự. @enderror</span>
                         </p>
                         <p>Thanh toán khi nhận hàng (mô phỏng).</p>
-                        <p>Tổng: {{ number_format($total, 0, ',', '.') }} ₫</p>
+                        <p class="total">Tổng: {{ number_format($total, 0, ',', '.') }} ₫</p>
                         <button type="submit">Tạo đơn minh họa</button>
                     </form>
                     <p><a href="{{ route('store', ['view' => 'cart']) }}">Sửa giỏ sách</a></p>
                 @else
-                    <p><a href="{{ route('store', ['view' => 'catalog']) }}">Chọn sách</a></p>
+                    <p><a class="action" href="{{ route('store', ['view' => 'catalog']) }}">Chọn sách</a></p>
                     <p>Giỏ sách đang trống.</p>
                 @endif
                 @break
@@ -220,7 +221,7 @@
                 @if ($receipt)
                     <h1>Đã tạo đơn minh họa</h1>
                     <p>Mã đơn: <strong>{{ $receipt['code'] }}</strong></p>
-                    <p>Tổng: {{ number_format($receipt['total'], 0, ',', '.') }} ₫</p>
+                    <p class="total">Tổng: {{ number_format($receipt['total'], 0, ',', '.') }} ₫</p>
                 @else
                     <h1>Không có đơn trong phiên này</h1>
                 @endif
@@ -234,5 +235,5 @@
         @endswitch
     </main>
     <hr>
-    <footer><p>OrangeBook · Đồ án minh họa</p></footer>
+    <footer><p>OrangeBook <span>Đồ án minh họa</span></p></footer>
 </x-layouts.app>
