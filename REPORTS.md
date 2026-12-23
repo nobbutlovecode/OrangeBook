@@ -102,3 +102,12 @@ c0d4078f11a134663c5f0c95eb0a905b2b898e35e5790c44b4b8b09e9eddc123  resources/stor
 e8d6e56f5bc7fb2e6954932c31eb4f1e6df50ad1660f4d5e46fbbeac9b26b657  resources/views/store.blade.php
 18b2501d60de6c66e8f84698686eb527a195851a1bd67b05fff9604bda7f8cf3  resources/views/components/card.blade.php
 ```
+
+### Kiểm tra bổ sung sau khi push 2393a1f — 23/12/2026
+
+Đã xác nhận GitHub nhánh hưng ở 2393a1ffa635c135ec3d92fe8a68e04c56ed60bc, main vẫn ở ec88799. Không sửa mã ứng dụng. Kiểm tra bổ sung trên Chromium 143.0.7499.0 tắt JavaScript, hai lượt độc lập đều đạt 6/6 trường hợp. Mỗi lượt thử chuột 1280 px và cảm ứng mô phỏng 390 px với ba chế độ thường, giảm chuyển động và giả lập không bật chuyển tài liệu.
+
+- Dùng CDP giữ nút thêm 180 ms, kéo chuột ra ngoài 72 px rồi thả hoặc gửi touchCancel. Sau 260 ms không còn :active hoặc transform, không đổi trang, không POST. Bấm lại đúng nút gửi một POST, giỏ có đúng một cuốn. Phép dò chuột xác nhận :active khi đang giữ. Với touchStart mô phỏng, Chromium không báo :active tại thời điểm đo nên chỉ xác nhận hủy an toàn.
+- Vào danh mục rồi bấm ngay liên kết giỏ bằng tọa độ, không chờ hiệu ứng kết thúc. Điểm bấm nằm trong liên kết ở cả 12 trường hợp. Cả 4 mẫu thường ghi nhận page-in và content-in ngay trước bấm. 8 mẫu giảm chuyển động và dự phòng không thấy hoạt ảnh. Không bấm hụt. Thời gian từ lúc bắt đầu lần bấm tiếp tới tải xong trang đích trên loopback là 131–295 ms, bao gồm xử lý máy chủ, không phải số đo độ trễ cảm ứng.
+- Firefox không có sẵn. Dự phòng được mô phỏng bằng cách bỏ riêng khai báo navigation auto trong phản hồi CSS qua Playwright. Phép thăm dò ban đầu đọc tọa độ khi DOMContentLoaded nhưng CSS bị chặn để mô phỏng còn đang tải. Hai lượt chốt lấy tọa độ tại load, không thêm thời gian chờ cố định khi chuyển từ danh mục sang giỏ. Chưa xác minh Firefox hoặc thiết bị cảm ứng thật.
+- Chưa xác minh zoom 200% thật. Kiểm tra trước đó ở 640 × 400 CSS px với DPR 2 chỉ mô phỏng bố cục khi vùng hiển thị thu hẹp.
